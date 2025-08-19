@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Habitación {{ room.number }} - {{ room.get_room_type_display }}</h2>
+<p>{{ room.description }}</p>
+<p><strong>Precio por noche:</strong> ${{ room.price_per_night }}</p>
+<a class="btn btn-primary" href="{% url 'bookings:create_reservation' %}">Reservar</a>
+{% endblock %}

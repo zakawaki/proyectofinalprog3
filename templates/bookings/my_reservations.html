@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Mis Reservas</h2>
+<table class="table mt-3">
+  <thead>
+    <tr>
+      <th>ID</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Noches</th><th>Estado</th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in reservations %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.room }}</td>
+        <td>{{ r.check_in }}</td>
+        <td>{{ r.check_out }}</td>
+        <td>{{ r.nights }}</td>
+        <td>{{ r.status }}</td>
+        <td>
+          {% if r.status == 'CONFIRMADA' %}
+            <a class="btn btn-sm btn-outline-danger"
+               href="{% url 'bookings:cancel_reservation' r.id %}"
+               onclick="return confirm('¿Estás seguro de cancelar esta reserva?');">
+               Cancelar
+            </a>
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7">No tienes reservas.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a class="btn btn-primary" href="{% url 'bookings:create_reservation' %}">Nueva reserva</a>
+{% endblock %}
+<a href="{% url 'comprobante_pdf' reserva.id %}" class="btn btn-info btn-sm">
+  Descargar Comprobante
+</a>

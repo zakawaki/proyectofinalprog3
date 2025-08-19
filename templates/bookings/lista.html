@@ -1,0 +1,4 @@
+<a href="{% url 'reservas:generar_pdf' reserva.id %}" class="btn btn-info">PDF</a>
+<a href="{% url 'reservas:pago_paypal' reserva.id %}" class="btn btn-primary">Pagar con PayPal</a>
+<a href="{% url 'reservas:pago_stripe' reserva.id %}" class="btn btn-dark">Pagar con Stripe</a>
+<a href="{% url 'bookings:booking_edit' booking.id %}" class="btn btn-warning btn-sm">Editar</a>

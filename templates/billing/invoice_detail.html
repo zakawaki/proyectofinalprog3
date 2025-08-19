@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Factura {{ invoice.number }}</h2>
+<p><strong>Monto:</strong> ${{ invoice.amount }}</p>
+<p><strong>Creada:</strong> {{ invoice.created_at }}</p>
+<p><strong>Pagada:</strong> {{ invoice.paid|yesno:"Sí,No" }}</p>
+{% if not invoice.paid %}
+  <a class="btn btn-success" href="{% url 'billing:mark_paid' invoice.pk %}">Marcar como pagada</a>
+  <a href="{% url 'billing:factura_pdf' invoice.id %}" class="btn btn-info">
+    Descargar Factura
+</a>
+
+
+{% endif %}
+{% endblock %}

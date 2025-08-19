@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-4 bg-light rounded-3">
+  <h1 class="display-6">Bienvenido a SmartBooking</h1>
+  <p class="lead">Sistema simple de reservas hoteleras para fines académicos.</p>
+  <p>
+    {% if user.is_authenticated %}
+      Hola, {{ user.username }} — comienza <a href="/hotel/rooms/">buscando habitaciones</a>.
+    {% else %}
+      <a class="btn btn-primary" href="/accounts/login/">Inicia sesión</a> o <a href="/admin/">entra al admin</a>.
+    {% endif %}
+  </p>
+</div>
+{% endblock %}
